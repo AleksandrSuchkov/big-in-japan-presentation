@@ -42,11 +42,13 @@
             transition: opacity 0.6s ease, visibility 0.6s ease;
             overflow-y: auto;
             background: transparent;
+            z-index: 1;
         }
 
         .slide.active {
             opacity: 1;
             visibility: visible;
+            z-index: 10;
         }
 
         .slide--dark {
@@ -59,20 +61,38 @@
             color: #1a1a1a !important;
         }
 
-        /* Explicit rules for slides 8 and 12 - highest priority */
-        div.slide[data-slide="8"].slide--light {
+        /* Explicit rules for slide 7 (Culture) - highest priority */
+        div.slide[data-slide="7"].slide--light {
             background: #faf8f5 !important;
             background-color: #faf8f5 !important;
             background-image: none !important;
             color: #1a1a1a !important;
         }
 
-        /* Правило для tomadochi day (старый слайд 12) - теперь слайд 11 */
-        div.slide[data-slide="11"].slide--dark {
-            background: #1a1a1a !important;
-            background-color: #1a1a1a !important;
-            background-image: none !important;
-            color: #fff !important;
+        /* Слайд 12 - последний слайд с фоном */
+        .slide--last {
+            justify-content: center !important;
+            align-items: center !important;
+            background-color: transparent !important;
+            background-size: cover !important;
+            background-position: center !important;
+        }
+
+        .slide--last .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .slide--last .contact-info h2 {
+            color: #fff;
+            font-size: clamp(36px, 8vw, 80px);
+            font-weight: 800;
+            line-height: 1.1;
         }
 
 
@@ -527,8 +547,134 @@
             }
 
             .grid-2, .grid-3, .grid-4, .price-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
+                grid-template-columns: 1fr !important;
+                gap: 24px !important;
+            }
+        }
+
+        /* Mobile styles */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 100px 20px 180px 20px !important;
+            }
+
+            .slide--cover {
+                justify-content: flex-start;
+                padding-top: 100px;
+            }
+
+            .logo {
+                top: 20px;
+                left: 20px;
+                transition: opacity 0.3s ease;
+            }
+
+            .logo svg {
+                width: 40px;
+                height: auto;
+            }
+
+            .nav {
+                bottom: 20px;
+                right: 20px;
+                transition: opacity 0.3s ease;
+            }
+
+            .nav-btn {
+                width: 44px;
+                height: 44px;
+                font-size: 18px;
+            }
+
+            .slide-counter {
+                bottom: 25px;
+                left: 20px;
+                font-size: 12px;
+                transition: opacity 0.3s ease;
+            }
+
+            .keyboard-hint {
+                display: none;
+            }
+
+            .section-label {
+                top: 20px;
+                right: 20px;
+                font-size: 10px;
+            }
+
+            .title-large {
+                font-size: clamp(28px, 8vw, 48px);
+            }
+
+            .title-huge {
+                font-size: clamp(36px, 10vw, 60px);
+            }
+
+            .day-header {
+                margin-bottom: 8px;
+            }
+
+            .mb-60 {
+                margin-bottom: 30px;
+            }
+
+            .glass-cards-grid {
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
+            }
+
+            .glass-cards-grid .glass-card-image {
+                grid-column: span 1 !important;
+                height: 200px;
+            }
+
+            .glass-cards-grid .glass-card {
+                grid-column: span 1 !important;
+            }
+
+            .glass-card {
+                padding: 20px;
+            }
+
+            .cover-cities {
+                gap: 10px;
+            }
+
+            .city-tag {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+
+            .cover-tagline {
+                font-size: 12px;
+                padding: 12px 24px;
+                margin-top: 20px;
+            }
+
+            .tags {
+                gap: 10px;
+                margin-top: 20px;
+            }
+
+            .glass-tag {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+
+            /* Center slide 11 on mobile */
+            .slide[data-slide="11"] {
+                justify-content: center !important;
+                align-items: center !important;
+                text-align: center;
+            }
+
+            /* Hide elements on scroll */
+            .logo.hidden,
+            .nav.hidden,
+            .slide-counter.hidden {
+                opacity: 0;
+                pointer-events: none;
             }
         }
 
@@ -621,22 +767,27 @@
         /* Класс для затемнения фонового изображения (применяется отдельно) */
         .slide--bg-overlay::before {
             content: '';
-            position: absolute;
+            position: fixed;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
             background: linear-gradient(135deg, rgba(26, 26, 26, 0.85) 0%, rgba(45, 31, 61, 0.8) 25%, rgba(74, 44, 90, 0.75) 50%, rgba(139, 58, 98, 0.7) 75%, rgba(255, 77, 53, 0.65) 100%);
             z-index: 0;
+            pointer-events: none;
         }
 
         /* Специфичные затемнения для отдельных слайдов */
-        .slide[data-slide="3"].slide--bg-overlay::before {
+        .slide[data-slide="2"].slide--bg-overlay::before {
             background: rgba(26, 26, 26, 0.6) !important;
         }
 
-        .slide[data-slide="9"].slide--bg-overlay::before {
+        .slide[data-slide="8"].slide--bg-overlay::before {
             background: rgba(26, 26, 26, 0.5) !important;
+        }
+
+        .slide[data-slide="12"].slide--bg-overlay::before {
+            background: rgba(26, 26, 26, 0.4) !important;
         }
 
 
@@ -747,12 +898,6 @@
             display: block;
         }
 
-        @media (max-width: 768px) {
-            .glass-cards-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
     </style>
     <style>
     </style>
@@ -795,7 +940,7 @@
         </div>
 
         <!-- Slide 2: About Tour -->
-        <div class="slide slide--gradient slide--cover slide--has-bg-image slide--bg-overlay" data-slide="3" style="background-image: url('about%20tour.png');">
+        <div class="slide slide--gradient slide--cover slide--has-bg-image slide--bg-overlay" data-slide="2" style="background-image: url('about%20tour.png');">
             <div class="text-center mb-40">
                 <h2 class="title-huge" style="color: #fff;">big in Japan</h2>
                 <p class="subtitle" style="color: rgba(255,255,255,0.8);">Urban Tour</p>
@@ -825,8 +970,8 @@
             </div>
         </div>
 
-        <!-- Slide 4: About Tour - Details -->
-        <div class="slide slide--light slide--cover" data-slide="4">
+        <!-- Slide 3: About Tour - Details -->
+        <div class="slide slide--light slide--cover" data-slide="3">
             <span class="section-label" style="color: rgba(26,26,26,0.5);">About the Tour</span>
             <h2 class="title-large mb-60 text-center" style="color: #1a1a1a;">about<br>the tour</h2>
             <div class="glass-cards-grid">
@@ -849,326 +994,245 @@
             </div>
         </div>
 
-        <!-- Slide 5: Day 0 - Welcome -->
-        <div class="slide slide--dark" data-slide="5">
+        <!-- Slide 4: Day 0 - Welcome -->
+        <div class="slide slide--dark slide--cover" data-slide="4">
             <span class="section-label">Tour Program</span>
-            <div class="full-width">
-                <div class="day-header">
-                    <span class="day-number">Day 0</span>
-                    <span class="day-location">Osaka</span>
+            <div class="day-header" style="justify-content: center;">
+                <span class="day-number">Day 0</span>
+                <span class="day-location">Osaka</span>
+            </div>
+            <h2 class="title-large mb-60 text-center">welcome day</h2>
+            <div class="glass-cards-grid">
+                <div class="glass-card">
+                    <p class="text"><strong>Hotel Lobby Bar</strong> — 17:00–18:00</p>
+                    <p class="text mt-20">
+                        Arrival, group meeting. Settling into Japanese rhythm, rest after the journey, first participant introductions.
+                    </p>
                 </div>
-                <h2 class="title-large mb-60">welcome day</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Hotel Lobby Bar</div>
-                            <div class="card-time">17:00–18:00</div>
-                        </div>
-                        <p class="card-text">
-                            Arrival, group meeting. Settling into Japanese rhythm, rest after the journey, first participant introductions.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Solaniwa Onsen</div>
-                            <div class="card-time">19:00</div>
-                        </div>
-                        <p class="card-text">
-                            Visit to onsen — a themed park in the heart of Osaka, designed in the spirit of the Azuchi-Momoyama era.
-                        </p>
-                    </div>
-                    <div class="card glass-card-image" style="grid-column: span 2;">
-                        <img src="welcome%20day.png" alt="Welcome Day">
-                    </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Solaniwa Onsen</strong> — 19:00</p>
+                    <p class="text mt-20">
+                        Visit to onsen — a themed park in the heart of Osaka, designed in the spirit of the Azuchi-Momoyama era.
+                    </p>
+                </div>
+                <div class="glass-card glass-card-image" style="grid-column: span 2;">
+                    <img src="welcome%20day.png" alt="Welcome Day">
                 </div>
             </div>
         </div>
 
-        <!-- Slide 6: Day 1 - Development -->
-        <div class="slide slide--light" data-slide="6">
-            <span class="section-label">Tour Program</span>
-            <div class="full-width">
-                <div class="day-header">
-                    <span class="day-number">Day 1</span>
-                    <span class="day-location">Osaka</span>
+        <!-- Slide 5: Day 1 - Development -->
+        <div class="slide slide--light slide--cover" data-slide="5">
+            <span class="section-label" style="color: rgba(26,26,26,0.5);">Tour Program</span>
+            <div class="day-header" style="justify-content: center;">
+                <span class="day-number">Day 1</span>
+                <span class="day-location">Osaka</span>
+            </div>
+            <h2 class="title-large mb-60 text-center" style="color: #1a1a1a;">development.<br>Japan today</h2>
+            <div class="glass-cards-grid">
+                <div class="glass-card">
+                    <p class="text"><strong>The Parkhouse Nakanoshima Tower</strong> — 10:00–12:30</p>
+                    <p class="text mt-20">
+                        One of Osaka's tallest residential skyscrapers, located on Nakanoshima Island between two rivers. Impressive minimalist architecture and panoramic city views.
+                    </p>
                 </div>
-                <h2 class="title-large mb-60">development.<br>Japan today</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">The Parkhouse Nakanoshima Tower</div>
-                            <div class="card-time">10:00–12:30</div>
-                        </div>
-                        <p class="card-text">
-                            One of Osaka's tallest residential skyscrapers, located on Nakanoshima Island between two rivers. Impressive minimalist architecture and panoramic city views, surrounded by parks and museums.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Grand Front Osaka — Owners Tower</div>
-                            <div class="card-time">14:30–17:30</div>
-                        </div>
-                        <p class="card-text">
-                            48-story residential skyscraper in the Grand Front Osaka complex. Concept — living like in a hotel: elegant lobby, concierge service, lounge areas with scenic landscape design.
-                        </p>
-                    </div>
-                    <div class="card glass-card-image" style="grid-column: span 2;">
-                        <img src="osaka dev.png" alt="Osaka Development">
-                    </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Grand Front Osaka — Owners Tower</strong> — 14:30–17:30</p>
+                    <p class="text mt-20">
+                        48-story residential skyscraper in the Grand Front Osaka complex. Concept — living like in a hotel: elegant lobby, concierge service, lounge areas.
+                    </p>
+                </div>
+                <div class="glass-card glass-card-image" style="grid-column: span 2;">
+                    <img src="osaka dev.png" alt="Osaka Development">
                 </div>
             </div>
         </div>
 
-        <!-- Slide 7: Day 2 - Creative -->
-        <div class="slide slide--light" data-slide="7">
-            <span class="section-label">Tour Program</span>
-            <div class="full-width">
-                <div class="day-header">
-                    <span class="day-number">Day 2</span>
-                    <span class="day-location">Osaka</span>
+        <!-- Slide 6: Day 2 - Creative -->
+        <div class="slide slide--light slide--cover" data-slide="6">
+            <span class="section-label" style="color: rgba(26,26,26,0.5);">Tour Program</span>
+            <div class="day-header" style="justify-content: center;">
+                <span class="day-number">Day 2</span>
+                <span class="day-location">Osaka</span>
+            </div>
+            <h2 class="title-large mb-60 text-center" style="color: #1a1a1a;">creative</h2>
+            <div class="glass-cards-grid">
+                <div class="glass-card">
+                    <p class="text"><strong>Meeting with Japanese Creators</strong> — 10:00–13:00</p>
+                    <p class="text mt-20">
+                        Creativity in Japan is part of the cultural code. We'll visit creators of iconic projects and explore how vivid imagery, humor, and fantasy combine with traditional values.
+                    </p>
                 </div>
-                <h2 class="title-large mb-60">creative</h2>
-                <div class="grid-3">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Meeting with Japanese Creators</div>
-                            <div class="card-time">10:00–13:00</div>
-                        </div>
-                        <p class="card-text">
-                            Creativity in Japan is part of the cultural code. We'll visit creators of iconic projects and explore how vivid imagery, humor, and fantasy combine with traditional values.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Midosuji Boulevard</div>
-                            <div class="card-time">14:30–17:30</div>
-                        </div>
-                        <p class="card-text">
-                            We'll walk the city to see how everything works together. Boutiques, art spaces, concept stores where storefronts are like mini-performances.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Journey to Kyoto</div>
-                            <div class="card-time">19:00–20:00</div>
-                        </div>
-                        <p class="card-text">
-                            Traveling by bullet train.
-                        </p>
-                    </div>
-                    <div class="card glass-card-image" style="grid-column: span 3;">
-                        <img src="creative.png" alt="Creative">
-                    </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Midosuji Boulevard</strong> — 14:30–17:30</p>
+                    <p class="text mt-20">
+                        We'll walk the city to see how everything works together. Boutiques, art spaces, concept stores where storefronts are like mini-performances.
+                    </p>
+                </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Journey to Kyoto</strong> — 19:00–20:00</p>
+                    <p class="text mt-20">
+                        Traveling by bullet train.
+                    </p>
+                </div>
+                <div class="glass-card glass-card-image">
+                    <img src="creative.png" alt="Creative">
                 </div>
             </div>
         </div>
 
-        <!-- Slide 8: Day 3 - Culture -->
-        <div class="slide slide--light" data-slide="8">
-            <span class="section-label">Tour Program</span>
-            <div class="full-width">
-                <div class="day-header">
-                    <span class="day-number">Day 3</span>
-                    <span class="day-location">Kyoto</span>
+        <!-- Slide 7: Day 3 - Culture -->
+        <div class="slide slide--light slide--cover" data-slide="7">
+            <span class="section-label" style="color: rgba(26,26,26,0.5);">Tour Program</span>
+            <div class="day-header" style="justify-content: center;">
+                <span class="day-number">Day 3</span>
+                <span class="day-location">Kyoto</span>
+            </div>
+            <h2 class="title-large mb-60 text-center" style="color: #1a1a1a;">culture<br>& history</h2>
+            <div class="glass-cards-grid">
+                <div class="glass-card">
+                    <p class="text"><strong>Time with Teo</strong> — 10:00–12:30</p>
+                    <p class="text mt-20">
+                        A walk with an architecture historian to learn how natural conditions and WWII experience shaped Japanese development logic.
+                    </p>
                 </div>
-                <h2 class="title-large mb-60">culture<br>& history</h2>
-                <div class="grid-3">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Time with Teo</div>
-                            <div class="card-time">10:00–12:30</div>
-                        </div>
-                        <p class="card-text">
-                            A walk with an architecture historian to learn how natural conditions and WWII experience shaped Japanese development logic.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Kiyomizu Rokubei</div>
-                            <div class="card-time">14:00–15:30</div>
-                        </div>
-                        <p class="card-text">
-                            240 years in ceramics: meeting with a ceramist dynasty that reimagines traditions through contemporary art.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Tea House & Ceramic Center</div>
-                            <div class="card-time">16:00–18:00</div>
-                        </div>
-                        <p class="card-text">
-                            Tea ceremony: ritual, silence, matcha. Gallery featuring works from masters across Kyoto.
-                        </p>
-                    </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Kiyomizu Rokubei</strong> — 14:00–15:30</p>
+                    <p class="text mt-20">
+                        240 years in ceramics: meeting with a ceramist dynasty that reimagines traditions through contemporary art.
+                    </p>
                 </div>
-                <div class="grid-3" style="margin-top: 30px;">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Kinmata</div>
-                            <div class="card-time">19:00–20:00</div>
-                        </div>
-                        <p class="card-text">Kaiseki dinner — each course reflects the season and mood of the day.</p>
-                    </div>
-                    <div class="card glass-card-image" style="grid-column: span 2;">
-                        <img src="cukture.png" alt="Culture">
-                    </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Tea House & Ceramic Center</strong> — 16:00–18:00</p>
+                    <p class="text mt-20">
+                        Tea ceremony: ritual, silence, matcha. Gallery featuring works from masters across Kyoto.
+                    </p>
+                </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Kinmata</strong> — 19:00–20:00</p>
+                    <p class="text mt-20">
+                        Kaiseki dinner — each course reflects the season and mood of the day.
+                    </p>
+                </div>
+                <div class="glass-card glass-card-image" style="grid-column: span 2;">
+                    <img src="cukture.png" alt="Culture">
                 </div>
             </div>
         </div>
 
-        <!-- Slide 9: Day 4 - Nature -->
-        <div class="slide slide--dark" data-slide="9">
+        <!-- Slide 8: Day 4 - Nature -->
+        <div class="slide slide--dark slide--cover" data-slide="8">
             <span class="section-label">Tour Program</span>
-            <div class="full-width">
-                <div class="day-header">
-                    <span class="day-number">Day 4</span>
-                    <span class="day-location">Kyoto / Nara</span>
+            <div class="day-header" style="justify-content: center;">
+                <span class="day-number">Day 4</span>
+                <span class="day-location">Kyoto / Nara</span>
+            </div>
+            <h2 class="title-large mb-60 text-center">day off<br>in nature</h2>
+            <div class="glass-cards-grid">
+                <div class="glass-card">
+                    <p class="text"><strong>Nara Deer Park</strong> — 10:00–15:30</p>
+                    <p class="text mt-20">
+                        Heart of ancient Nara — over 1,000 deer have lived among temples for 1,300 years.
+                    </p>
                 </div>
-                <h2 class="title-large mb-60">day off<br>in nature</h2>
-                <div class="grid-3">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Nara Deer Park</div>
-                            <div class="card-time">10:00–15:30</div>
-                        </div>
-                        <p class="card-text">
-                            Heart of ancient Nara — over 1,000 deer have lived among temples for 1,300 years.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Saiho-ji, Kokedera</div>
-                            <div class="card-time">10:00–15:30</div>
-                        </div>
-                        <p class="card-text">
-                            14th century Zen temple, surrounded by more than 120 species of moss covering the ground, stones, trees, and paths.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Kibune Village</div>
-                            <div class="card-time">10:00–15:30</div>
-                        </div>
-                        <p class="card-text">
-                            A village in the mountains north of Kyoto. Perfect place for cultural immersion, especially in November.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Journey to Tokyo</div>
-                            <div class="card-time">19:00–20:00</div>
-                        </div>
-                        <p class="card-text">Traveling by bullet train.</p>
-                    </div>
-                    <div class="card glass-card-image" style="grid-column: span 2;">
-                        <img src="day%20off.png" alt="Day Off">
-                    </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Saiho-ji, Kokedera</strong> — 10:00–15:30</p>
+                    <p class="text mt-20">
+                        14th century Zen temple, surrounded by more than 120 species of moss covering the ground, stones, trees, and paths.
+                    </p>
+                </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Kibune Village</strong> — 10:00–15:30</p>
+                    <p class="text mt-20">
+                        A village in the mountains north of Kyoto. Perfect place for cultural immersion, especially in November.
+                    </p>
+                </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Journey to Tokyo</strong> — 19:00–20:00</p>
+                    <p class="text mt-20">
+                        Traveling by bullet train.
+                    </p>
+                </div>
+                <div class="glass-card glass-card-image" style="grid-column: span 2;">
+                    <img src="day%20off.png" alt="Day Off">
                 </div>
             </div>
         </div>
 
-        <!-- Slide 10: Day 5 - Architecture -->
-        <div class="slide slide--light" data-slide="10">
-            <span class="section-label">Tour Program</span>
-            <div class="full-width">
-                <div class="day-header">
-                    <span class="day-number">Day 5</span>
-                    <span class="day-location">Tokyo</span>
+        <!-- Slide 9: Day 5 - Architecture -->
+        <div class="slide slide--light slide--cover" data-slide="9">
+            <span class="section-label" style="color: rgba(26,26,26,0.5);">Tour Program</span>
+            <div class="day-header" style="justify-content: center;">
+                <span class="day-number">Day 5</span>
+                <span class="day-location">Tokyo</span>
+            </div>
+            <h2 class="title-large mb-60 text-center" style="color: #1a1a1a;">architecture /<br>brand experience</h2>
+            <div class="glass-cards-grid">
+                <div class="glass-card">
+                    <p class="text"><strong>Sou Fujimoto Architects</strong> — 10:00–12:00</p>
+                    <p class="text mt-20">
+                        Visit the studio of one of Japan's most progressive architects, who designs buildings as open, airy systems on the verge of disappearing.
+                    </p>
                 </div>
-                <h2 class="title-large mb-60">architecture /<br>brand experience</h2>
-                <div class="grid-4">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Sou Fujimoto Architects</div>
-                            <div class="card-time">10:00–12:00</div>
-                        </div>
-                        <p class="card-text">
-                            Visit the studio of one of Japan's most progressive architects, who designs buildings as open, airy systems on the verge of disappearing.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Azabudai Hills</div>
-                            <div class="card-time">14:30–15:45</div>
-                        </div>
-                        <p class="card-text">
-                            A massive city within a city in central Tokyo — the first reconstruction project developed over 30 years.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Muji House</div>
-                            <div class="card-time">16:00–17:30</div>
-                        </div>
-                        <p class="card-text">
-                            Muji and UR agency's joint project to renovate old public housing through minimalist design and eco-friendly materials.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Fashion Houses Walk</div>
-                            <div class="card-time">18:00–20:00</div>
-                        </div>
-                        <p class="card-text">
-                            Exploring how global and local brands create memorable brand experiences through architecture, light, scents, and service.
-                        </p>
-                    </div>
-                    <div class="card glass-card-image" style="grid-column: span 2;">
-                        <img src="architecture.png" alt="Architecture" style="object-position: center top;">
-                    </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Azabudai Hills</strong> — 14:30–15:45</p>
+                    <p class="text mt-20">
+                        A massive city within a city in central Tokyo — the first reconstruction project developed over 30 years.
+                    </p>
+                </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Muji House</strong> — 16:00–17:30</p>
+                    <p class="text mt-20">
+                        Muji and UR agency's joint project to renovate old public housing through minimalist design and eco-friendly materials.
+                    </p>
+                </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Fashion Houses Walk</strong> — 18:00–20:00</p>
+                    <p class="text mt-20">
+                        Exploring how global and local brands create memorable brand experiences through architecture, light, scents, and service.
+                    </p>
+                </div>
+                <div class="glass-card glass-card-image" style="grid-column: span 2;">
+                    <img src="architecture.png" alt="Architecture" style="object-position: center top;">
                 </div>
             </div>
         </div>
 
-        <!-- Slide 11: Day 6 - Yokohama -->
-        <div class="slide slide--light" data-slide="11">
-            <span class="section-label">Tour Program</span>
-            <div class="full-width">
-                <div class="day-header">
-                    <span class="day-number">Day 6</span>
-                    <span class="day-location">Yokohama</span>
+        <!-- Slide 10: Day 6 - Yokohama -->
+        <div class="slide slide--light slide--cover" data-slide="10">
+            <span class="section-label" style="color: rgba(26,26,26,0.5);">Tour Program</span>
+            <div class="day-header" style="justify-content: center;">
+                <span class="day-number">Day 6</span>
+                <span class="day-location">Yokohama</span>
+            </div>
+            <h2 class="title-large mb-60 text-center" style="color: #1a1a1a;">integrated<br>territory development</h2>
+            <div class="glass-cards-grid">
+                <div class="glass-card">
+                    <p class="text"><strong>Minato Mirai 21</strong> — 10:30–12:30</p>
+                    <p class="text mt-20">
+                        Business and cultural district on former port docks — symbol of the new Yokohama. Example of successful urban transformation.
+                    </p>
                 </div>
-                <h2 class="title-large mb-60">integrated<br>territory development</h2>
-                <div class="grid-4">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Minato Mirai 21</div>
-                            <div class="card-time">10:30–12:30</div>
-                        </div>
-                        <p class="card-text">
-                            Business and cultural district on former port docks — symbol of the new Yokohama. Example of successful urban transformation.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Central District 53</div>
-                            <div class="card-time">11:30–12:30</div>
-                        </div>
-                        <p class="card-text">
-                            Final phase of Minato Mirai development: new bridge-quarter between districts with thoughtful pedestrian infrastructure.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Hammerhead & Shinko Pier</div>
-                            <div class="card-time">14:30–16:00</div>
-                        </div>
-                        <p class="card-text">
-                            Public-private project: redevelopment of industrial pier into multifunctional hub with terminal, hotel, and public terraces.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">Yokohama Air Cabin</div>
-                            <div class="card-time">16:30–17:00</div>
-                        </div>
-                        <p class="card-text">
-                            Japan's first urban gondola spanning 629m, connecting JR Sakuragicho with Shinko Pier waterfront in 5 minutes.
-                        </p>
-                    </div>
-                    <div class="card glass-card-image" style="grid-column: span 4;">
-                        <img src="youkohagama.png" alt="Yokohama">
-                    </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Central District 53</strong> — 11:30–12:30</p>
+                    <p class="text mt-20">
+                        Final phase of Minato Mirai development: new bridge-quarter between districts with thoughtful pedestrian infrastructure.
+                    </p>
+                </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Hammerhead & Shinko Pier</strong> — 14:30–16:00</p>
+                    <p class="text mt-20">
+                        Public-private project: redevelopment of industrial pier into multifunctional hub with terminal, hotel, and public terraces.
+                    </p>
+                </div>
+                <div class="glass-card">
+                    <p class="text"><strong>Yokohama Air Cabin</strong> — 16:30–17:00</p>
+                    <p class="text mt-20">
+                        Japan's first urban gondola spanning 629m, connecting JR Sakuragicho with Shinko Pier waterfront in 5 minutes.
+                    </p>
+                </div>
+                <div class="glass-card glass-card-image" style="grid-column: span 2;">
+                    <img src="youkohagama.png" alt="Yokohama">
                 </div>
             </div>
         </div>
@@ -1188,7 +1252,7 @@
         </div>
 
         <!-- Slide 12: Contact -->
-        <div class="slide slide--dark slide--cover" data-slide="12">
+        <div class="slide slide--last" data-slide="12" style="background: url('12slide.png') center/cover no-repeat !important;">
             <div class="contact-info">
                 <h2>see you<br>on the tour!</h2>
             </div>
@@ -1201,7 +1265,7 @@
         </div>
 
         <div class="slide-counter">
-            <span id="currentSlide">1</span> / <span id="totalSlides">14</span>
+            <span id="currentSlide">1</span> / <span id="totalSlides">12</span>
         </div>
 
         <div class="keyboard-hint">Use arrow keys or click to navigate</div>
@@ -1308,10 +1372,10 @@
 
         // City tag navigation
         const citySlideMap = {
-            'osaka': 4,    // Day 0 - Welcome (Osaka)
-            'kyoto': 7,    // Day 3 - Culture & History (Kyoto)
-            'tokyo': 9,    // Day 5 - Architecture (Tokyo)
-            'yokohama': 10 // Day 6 - Yokohama
+            'osaka': 3,    // Day 0 - Welcome (Osaka) - slide index 3
+            'kyoto': 6,    // Day 3 - Culture & History (Kyoto) - slide index 6
+            'tokyo': 8,    // Day 5 - Architecture (Tokyo) - slide index 8
+            'yokohama': 9  // Day 6 - Yokohama - slide index 9
         };
 
         document.querySelectorAll('.city-tag[data-city]').forEach(tag => {
@@ -1341,6 +1405,27 @@
                 prevSlide();
             }
         });
+
+        // Hide UI elements on scroll (mobile)
+        let scrollTimeout;
+        const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+        if (isMobile) {
+            slides.forEach(slide => {
+                slide.addEventListener('scroll', () => {
+                    logo.classList.add('hidden');
+                    nav.classList.add('hidden');
+                    counter.classList.add('hidden');
+
+                    clearTimeout(scrollTimeout);
+                    scrollTimeout = setTimeout(() => {
+                        logo.classList.remove('hidden');
+                        nav.classList.remove('hidden');
+                        counter.classList.remove('hidden');
+                    }, 300);
+                });
+            });
+        }
 
         // Initialize
         updateSlide();
